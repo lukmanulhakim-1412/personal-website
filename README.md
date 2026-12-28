@@ -52,3 +52,6 @@ Blowfish declares a supported Hugo version range. Keep `HUGO_VERSION` in the `Do
 
 - Dokploy builds the `Dockerfile` and serves container port 8080.
 - Domain in Dokploy: HTTPS off, certificate none. Cloudflare terminates TLS, and enabling HTTPS causes a redirect loop.
+- Resource limits are set in Dokploy (Advanced > Resources): memory in bytes (128 MiB = `134217728`) and CPU in nanoCPUs (0.5 CPU = `500000000`). Plain values like `128m` or `0.5` are not parsed correctly.
+- Dokploy applications do not expose `read_only` or `cap_drop`. Use a Compose-type app if those are needed. Without them the container still runs as non-root (uid 101).
+- Local hardened run: `docker run --read-only --tmpfs /tmp --cap-drop=ALL --security-opt no-new-privileges:true -p 127.0.0.1:8080:8080 personal-website`.
