@@ -9,7 +9,7 @@ Situs ini adalah situs statis Hugo dengan tema Blowfish sebagai Hugo module.
 
 ## Build
 
-Dockerfile multi-stage membangun situs dengan versi Hugo yang dipin, lalu menyalin `public/` ke image `nginx:alpine` yang kecil. Hasilnya container sekitar 25 MB tanpa dependensi runtime.
+Dockerfile multi-stage membangun situs dengan versi Hugo yang dipin, lalu menyalin `public/` ke image `nginx-unprivileged` non-root, jadi container tidak membawa build tool dan tanpa dependensi runtime.
 
 ## Deploy
 

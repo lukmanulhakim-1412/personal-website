@@ -23,4 +23,4 @@ flowchart LR
 - **Cloudflare Tunnel** exposes the site without opening inbound ports on the server.
 - **Cloudflare** handles DNS, proxying and TLS.
 - **Tailscale** is the only way to reach the server and the Dokploy panel for administration.
-- **Hugo + Blowfish** generate the static site, served by **nginx** in a small Alpine image.
+- **Hugo + Blowfish** generate the static site, served by a non-root **nginx** container (read-only filesystem, no capabilities).

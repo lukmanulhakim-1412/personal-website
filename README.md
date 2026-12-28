@@ -37,7 +37,7 @@ A push to `main` triggers a Dokploy deploy (about 1-2 minutes). You can also edi
 - `config/_default/`: site config (`languages.*.toml` for author info, `menus.*.toml` for menu, `params.toml` for theme).
 - `content/`: pages (`about`, `experience`, `skills`, `projects`, `homelab`, `contact`, `posts`).
 - `assets/img/`: avatar and default OG image.
-- `Dockerfile` + `nginx.conf`: multi-stage build (Hugo, then nginx:alpine).
+- `Dockerfile` + `nginx.conf`: multi-stage build (Hugo, then non-root nginx-unprivileged, port 8080, base images pinned by digest).
 
 ## Update the theme
 
@@ -50,5 +50,5 @@ Blowfish declares a supported Hugo version range. Keep `HUGO_VERSION` in the `Do
 
 ## Deploy notes
 
-- Dokploy builds the `Dockerfile` and serves container port 80.
+- Dokploy builds the `Dockerfile` and serves container port 8080.
 - Domain in Dokploy: HTTPS off, certificate none. Cloudflare terminates TLS, and enabling HTTPS causes a redirect loop.

@@ -9,7 +9,7 @@ This site is a static Hugo site using the Blowfish theme as a Hugo module.
 
 ## Build
 
-A multi-stage Dockerfile builds the site with a pinned Hugo version, then copies `public/` into a small `nginx:alpine` image. The result is a container of roughly 25 MB with no runtime dependencies.
+A multi-stage Dockerfile builds the site with a pinned Hugo version, then copies `public/` into the non-root `nginx-unprivileged` image, so the container has no build tools and no runtime dependencies.
 
 ## Deploy
 

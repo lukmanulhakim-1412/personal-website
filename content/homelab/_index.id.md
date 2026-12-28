@@ -23,4 +23,4 @@ flowchart LR
 - **Cloudflare Tunnel** mengekspos situs tanpa membuka port masuk di server.
 - **Cloudflare** menangani DNS, proxy, dan TLS.
 - **Tailscale** menjadi satu-satunya jalur akses administrasi ke server dan panel Dokploy.
-- **Hugo + Blowfish** menghasilkan situs statis, disajikan oleh **nginx** di image Alpine kecil.
+- **Hugo + Blowfish** menghasilkan situs statis, disajikan oleh container **nginx** non-root (filesystem read-only, tanpa capability).
