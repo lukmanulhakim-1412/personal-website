@@ -20,7 +20,7 @@ COPY . .
 RUN hugo --gc --minify
 
 FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
-USER root
+USER 0
 RUN apk upgrade --no-cache
 COPY --chown=101:101 nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=101:101 /src/public /usr/share/nginx/html

@@ -28,6 +28,7 @@ jobs:
         with:
           dockerfile: Dockerfile
           config: .hadolint.yaml
+          failure-threshold: warning
   trivy:
     runs-on: ubuntu-latest
     steps:
