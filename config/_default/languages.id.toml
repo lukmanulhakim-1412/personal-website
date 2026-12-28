@@ -1,0 +1,25 @@
+disabled = false
+locale = "id"
+label = "Bahasa Indonesia"
+weight = 2
+title = "Lukmanul Hakim"
+
+[params]
+  displayName = "ID"
+  isoCode = "id"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "Cloud & DevOps Engineer dengan pengalaman 7+ tahun di AWS, container, CI/CD, dan infrastruktur Linux."
+  copyright = "© 2026 Lukmanul Hakim"
+
+[params.author]
+  name = "Lukmanul Hakim"
+  image = "img/avatar.webp"
+  imageQuality = 85
+  headline = "Cloud & DevOps Engineer"
+  bio = "7+ tahun membangun infrastruktur andal di AWS dan GCP, dengan container, CI/CD, dan otomasi. Berbasis di Bandung, Indonesia."
+  links = [
+    { github = "https://github.com/lukmanulhakim-1412" },
+    { linkedin = "https://www.linkedin.com/in/lukmanul-hakim1412" },
+    { email = "mailto:lukmanulhakim1412@gmail.com" },
+  ]
