@@ -1,33 +1,16 @@
 [[main]]
   name = "About"
-  pageRef = "about"
+  pageRef = "/about"
   weight = 10
 [[main]]
-  name = "Experience"
-  pageRef = "experience"
+  name = "Blog"
+  pageRef = "/posts"
   weight = 20
 [[main]]
-  name = "Skills"
-  pageRef = "skills"
+  name = "Experience"
+  pageRef = "/experience"
   weight = 30
 [[main]]
   name = "Projects"
-  pageRef = "projects"
+  pageRef = "/projects"
   weight = 40
-[[main]]
-  name = "Homelab"
-  pageRef = "homelab"
-  weight = 50
-[[main]]
-  name = "Blog"
-  pageRef = "posts"
-  weight = 60
-[[main]]
-  name = "Contact"
-  pageRef = "contact"
-  weight = 70
-
-[[footer]]
-  name = "Tags"
-  pageRef = "tags"
-  weight = 10

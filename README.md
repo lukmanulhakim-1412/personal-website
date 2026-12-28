@@ -2,7 +2,7 @@
 
 Portfolio of Lukmanul Hakim: https://hakimdev.my.id
 
-Hugo (extended, 0.173.1) + [Blowfish](https://blowfish.page) v3 as a Hugo module. Languages: EN (default, `/`) and ID (`/id/`).
+Hugo (extended, 0.173.1) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) as a Hugo module. Languages: EN (default, `/`) and ID (`/id/`).
 
 ## Local development
 
@@ -22,7 +22,7 @@ hugo new content projects/my-project/index.en.md
 - Fill in the front matter, write the content, then remove `draft: true`.
 - `index.id.md` is optional. Without it the page only exists in EN.
 - Put images (e.g. `featured.png`) in the same folder as `index.en.md`.
-- Project card for a GitHub repo: `{{< github repo="lukmanulhakim-1412/repo-name" >}}`.
+- Link the project repository in the page body (see `archetypes/projects.md`).
 
 Publish:
 
@@ -34,19 +34,19 @@ A push to `main` triggers a Dokploy deploy (about 1-2 minutes). You can also edi
 
 ## Structure
 
-- `config/_default/`: site config (`languages.*.toml` for author info, `menus.*.toml` for menu, `params.toml` for theme).
-- `content/`: pages (`about`, `experience`, `skills`, `projects`, `homelab`, `contact`, `posts`).
+- `config/_default/`: site config (`languages.*.toml` for profile and social icons, `menus.*.toml` for the top bar, `params.toml` for theme).
+- `content/`: pages (`about`, `experience` incl. skills and certifications, `projects`, `posts`).
 - `assets/img/`: avatar and default OG image.
 - `Dockerfile` + `nginx.conf`: multi-stage build (Hugo, then non-root nginx-unprivileged, port 8080, base images pinned by digest).
 
 ## Update the theme
 
 ```
-hugo mod get -u github.com/nunocoracao/blowfish/v3
+hugo mod get -u github.com/adityatelange/hugo-PaperMod
 hugo mod tidy
 ```
 
-Blowfish declares a supported Hugo version range. Keep `HUGO_VERSION` in the `Dockerfile`, `mise.toml` and `.github/workflows/build.yml` in sync and within that range.
+PaperMod requires Hugo 0.158.0 or newer. Keep `HUGO_VERSION` in the `Dockerfile`, `mise.toml` and `.github/workflows/build.yml` in sync.
 
 ## Deploy notes
 

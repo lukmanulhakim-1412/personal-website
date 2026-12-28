@@ -1,11 +1,11 @@
 ---
 title: "How this site is built and deployed"
 date: 2026-12-28
-description: "Hugo, Blowfish, Docker and Dokploy behind a Cloudflare Tunnel."
+description: "Hugo, PaperMod, Docker and Dokploy behind a Cloudflare Tunnel."
 tags: ["hugo", "dokploy", "cloudflare", "homelab"]
 ---
 
-This site is a static Hugo site using the Blowfish theme as a Hugo module.
+This site is a static Hugo site using the PaperMod theme as a Hugo module.
 
 ## Build
 

@@ -1,11 +1,11 @@
 ---
 title: "Bagaimana situs ini dibangun dan di-deploy"
 date: 2026-12-28
-description: "Hugo, Blowfish, Docker, dan Dokploy di belakang Cloudflare Tunnel."
+description: "Hugo, PaperMod, Docker, dan Dokploy di belakang Cloudflare Tunnel."
 tags: ["hugo", "dokploy", "cloudflare", "homelab"]
 ---
 
-Situs ini adalah situs statis Hugo dengan tema Blowfish sebagai Hugo module.
+Situs ini adalah situs statis Hugo dengan tema PaperMod sebagai Hugo module.
 
 ## Build
 

@@ -1,33 +1,16 @@
 [[main]]
   name = "Tentang"
-  pageRef = "about"
+  pageRef = "/about"
   weight = 10
 [[main]]
-  name = "Pengalaman"
-  pageRef = "experience"
+  name = "Blog"
+  pageRef = "/posts"
   weight = 20
 [[main]]
-  name = "Keahlian"
-  pageRef = "skills"
+  name = "Pengalaman"
+  pageRef = "/experience"
   weight = 30
 [[main]]
   name = "Proyek"
-  pageRef = "projects"
+  pageRef = "/projects"
   weight = 40
-[[main]]
-  name = "Homelab"
-  pageRef = "homelab"
-  weight = 50
-[[main]]
-  name = "Blog"
-  pageRef = "posts"
-  weight = 60
-[[main]]
-  name = "Kontak"
-  pageRef = "contact"
-  weight = 70
-
-[[footer]]
-  name = "Tag"
-  pageRef = "tags"
-  weight = 10

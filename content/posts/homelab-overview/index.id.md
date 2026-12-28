@@ -1,20 +1,17 @@
 ---
-title: "Homelab"
-description: "Bagaimana situs ini di-hosting"
+title: "Gambaran homelab"
+date: 2026-12-28
+description: "Bagaimana server kecil yang saya kelola sendiri disusun."
+tags: ["homelab", "dokploy", "cloudflare", "tailscale"]
 ---
 
 Situs ini berjalan di server kecil yang saya kelola sendiri. Setup-nya sengaja dibuat sederhana.
 
-{{< mermaid >}}
-flowchart LR
-  Dev[Developer] -->|git push| GH[GitHub]
-  GH -->|webhook| DK[Dokploy]
-  DK -->|docker build| IMG[Hugo build + nginx]
-  IMG --> TR[Traefik]
-  TR --> CT[Cloudflare Tunnel]
-  CT --> CF[Cloudflare]
-  CF --> V[Pengunjung]
-{{< /mermaid >}}
+```
+git push -> GitHub -> Dokploy -> docker build (Hugo + nginx)
+                                     |
+Pengunjung -> Cloudflare -> Cloudflare Tunnel -> Traefik -> container
+```
 
 ## Stack
 
@@ -23,4 +20,4 @@ flowchart LR
 - **Cloudflare Tunnel** mengekspos situs tanpa membuka port masuk di server.
 - **Cloudflare** menangani DNS, proxy, dan TLS.
 - **Tailscale** menjadi satu-satunya jalur akses administrasi ke server dan panel Dokploy.
-- **Hugo + Blowfish** menghasilkan situs statis, disajikan oleh container **nginx** non-root (filesystem read-only, tanpa capability).
+- **Hugo + PaperMod** menghasilkan situs statis, disajikan oleh container **nginx** non-root.

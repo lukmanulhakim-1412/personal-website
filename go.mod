@@ -2,4 +2,4 @@ module github.com/lukmanulhakim-1412/personal-website
 
 go 1.27.5
 
-require github.com/nunocoracao/blowfish/v3 v3.15.0 // indirect
+require github.com/adityatelange/hugo-PaperMod v0.0.0-20261220134552-2ede2cdb9cdb // indirect

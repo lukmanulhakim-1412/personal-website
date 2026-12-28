@@ -4,7 +4,6 @@ date: {{ .Date }}
 draft: true
 description: ""
 tags: []
-# repo: "lukmanulhakim-1412/nama-repo"
 ---
 
-{{< github repo="lukmanulhakim-1412/nama-repo" >}}
+Repository: [lukmanulhakim-1412/repo-name](https://github.com/lukmanulhakim-1412/repo-name)

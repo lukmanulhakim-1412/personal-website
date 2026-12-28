@@ -1,25 +1,33 @@
-disabled = false
-locale = "id"
 label = "Bahasa Indonesia"
+locale = "id"
 weight = 2
 title = "Lukmanul Hakim"
 
 [params]
-  displayName = "ID"
-  isoCode = "id"
-  rtl = false
-  dateFormat = "2 January 2006"
   description = "Cloud & DevOps Engineer dengan pengalaman 7+ tahun di AWS, container, CI/CD, dan infrastruktur Linux."
-  copyright = "© 2026 Lukmanul Hakim"
+  author = "Lukmanul Hakim"
 
-[params.author]
-  name = "Lukmanul Hakim"
-  image = "img/avatar.webp"
-  imageQuality = 85
-  headline = "Cloud & DevOps Engineer"
-  bio = "7+ tahun membangun infrastruktur andal di AWS dan GCP, dengan container, CI/CD, dan otomasi. Berbasis di Bandung, Indonesia."
-  links = [
-    { github = "https://github.com/lukmanulhakim-1412" },
-    { linkedin = "https://www.linkedin.com/in/lukmanul-hakim1412" },
-    { email = "mailto:lukmanulhakim1412@gmail.com" },
-  ]
+  [params.profileMode]
+    enabled = true
+    title = "Lukmanul Hakim"
+    subtitle = "Cloud & DevOps Engineer. 7+ tahun membangun infrastruktur andal di AWS dan GCP dengan container, CI/CD, dan otomasi. Berbasis di Bandung, Indonesia."
+    imageUrl = "img/avatar.webp"
+    imageTitle = "Lukmanul Hakim"
+    imageWidth = 150
+    imageHeight = 150
+    [[params.profileMode.buttons]]
+      name = "Tentang"
+      url = "/id/about/"
+    [[params.profileMode.buttons]]
+      name = "Pengalaman"
+      url = "/id/experience/"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/lukmanulhakim-1412"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/lukmanul-hakim1412"
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:lukmanulhakim1412@gmail.com"
