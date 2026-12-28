@@ -1,11 +1,11 @@
 ---
 title: "How this setup works: my small self-hosted server"
 date: 2026-12-28
-description: "Why I run a single small server with Dokploy, Cloudflare Tunnel and Tailscale, how it is hardened, and what I get from it."
-tags: ["homelab", "dokploy", "cloudflare", "tailscale", "security"]
+description: "Why I run a single small server with Dokploy, Cloudflare Tunnel and Tailscale, how it is hardened, and how it also runs my AI agents 24/7."
+tags: ["homelab", "dokploy", "cloudflare", "tailscale", "security", "ai-agents"]
 ---
 
-I run my own apps on one small server: 2 vCPU, 8 GB RAM, Ubuntu, from a regular VPS provider. It hosts a few small projects and gives me a place to practice the same things I do at work, on a scale where I can break things safely. This post explains why I chose each piece, how the pieces fit together, and how I keep the whole thing locked down.
+I run my own apps on one small server: 2 vCPU, 8 GB RAM, Ubuntu, from a regular VPS provider. It hosts a few small projects, runs my AI coding agents around the clock, and gives me a place to practice the same things I do at work, on a scale where I can break things safely. This post explains why I chose each piece, how the pieces fit together, and how I keep the whole thing locked down.
 
 ## Why this setup
 
@@ -18,6 +18,7 @@ I wanted four things: low cost, almost no maintenance, a small attack surface, a
 | **Tailscale** | Public SSH and a public admin panel | Administration is only reachable from devices in my private network. |
 | **Cloudflare** in front | Terminating TLS on the server | DNS, caching, TLS and basic DDoS protection are handled at the edge. |
 | **Docker containers** | Installing apps on the host | Each app is isolated, reproducible, and easy to replace. |
+| **Herdr + Kiro CLI** | A laptop session or a bare SSH shell | Agent terminals stay alive on the server, so long tasks survive disconnects and I can attach from any device. |
 
 ## How it works
 
@@ -40,6 +41,27 @@ Me (admin path)
 **Deploy flow.** I push code to GitHub. Dokploy pulls the repository, builds the image from its Dockerfile, starts the new container, and swaps traffic over once it is up. Rollbacks are a redeploy of an earlier commit.
 
 **Admin path.** The Dokploy panel and SSH are not published to the internet. I reach them over Tailscale, which means an attacker on the public internet has nothing to connect to.
+
+## Running AI agents 24/7
+
+The second job of this server is to host my AI coding agents, so they keep working when my laptop is closed. Two tools do the work: **Herdr** keeps terminals alive, and **Kiro CLI** is the agent that runs inside them.
+
+**The problem.** An agent session lives in a terminal. If that terminal belongs to an SSH connection, the session dies when the connection drops, the laptop sleeps, or I log out. Long tasks such as a deploy, a migration or a refactor should not depend on my connection.
+
+**How it works**
+- Herdr runs a small server on the machine as a user-level systemd service. Terminals it starts are owned by that server, not by my SSH session.
+- User lingering is enabled, so the user's services keep running with nobody logged in, and they come back after a reboot.
+- I connect over Tailscale from any device, list the live terminals, attach to one, and detach with a key combo. The program inside never notices.
+- Kiro CLI runs inside those terminals. I can start a task, detach, and come back later to read what it did or answer its question. Conversations can be resumed, so a restarted agent continues with its history.
+- Herdr can also drive a terminal from the outside: send text, press keys, wait until the program stops working, and read its screen. That lets one agent start and supervise another, or lets a script check on a long task.
+
+**How the agent knows the server.** A steering file describes the machine: OS and resources, how it is reached, which tools are installed, how apps are published, and the rules it must follow. The agent also has a Dokploy MCP connection, so it can create projects, deploy applications and read build logs through the API instead of clicking in a UI.
+
+**Guardrails.** An always-on agent needs boundaries more than a human does:
+- It works as a regular user without sudo. Anything that needs root is handed back to me as a command to run.
+- Its rules say never to open public ports, never to ask for secrets in chat, and to ask before deleting projects, applications, databases or volumes.
+- Credentials sit in files that only the owner can read. The agent uses them, but they never appear in chat, code or logs.
+- It can only be reached through the private network, like everything else on the server.
 
 ## How I hardened it
 
@@ -68,6 +90,7 @@ I think about it in layers, so one mistake does not expose everything.
 - **Low cost.** One small VPS and free tiers of Cloudflare and Tailscale.
 - **Low maintenance.** Updates are automatic, and deploys are a Git push.
 - **Small attack surface.** No open inbound web ports, no public admin interfaces, non-root containers.
+- **Agents that keep working.** Long tasks continue while I am offline, and I can pick them up from any device.
 - **A realistic practice ground.** The pieces (reverse proxy, tunnels, private networking, image scanning, resource limits) are the same ideas I use in production work, just smaller.
 
 ## Trade-offs I accept
@@ -75,7 +98,8 @@ I think about it in layers, so one mistake does not expose everything.
 - **One node means no high availability.** If the server is down, so are the apps. For personal projects that is acceptable.
 - **Cloudflare is a dependency.** If the tunnel or Cloudflare has an outage, public access stops, although the apps keep running.
 - **Docker Swarm is less popular than Kubernetes.** It is simpler and enough for this size, but the ecosystem is smaller.
+- **An always-on agent is a powerful operator.** I treat it as a trusted assistant with clear rules, not as an unattended root user, and I review what it does.
 
 ## Takeaway
 
-The idea behind the setup is simple: keep the public surface as small as possible, put the management plane on a private network, and make every app a small, locked-down container. The combination of Dokploy, Cloudflare Tunnel and Tailscale gets me most of the way there on a single cheap server.
+The idea behind the setup is simple: keep the public surface as small as possible, put the management plane on a private network, and make every app a small, locked-down container. The combination of Dokploy, Cloudflare Tunnel and Tailscale gets me most of the way there on a single cheap server, and Herdr with Kiro CLI turns the same machine into an always-on workspace for my agents.
